@@ -79,24 +79,33 @@ Romance languages.
 This is how I deal with my inner troll. That voice in the back of my head
 anticipating all the faults that the teeming hordes on the Internet will find.
 
-This is kind of an angry section. It actually reflect my experience as a Java
-programmer. As Node.js and CoffeeScript programmer, I find people unfailingly
-encouraging and cooperative. They're also less hung up on methodoligies and
-myriad, conflicting rules of thumb.
+This is kind of an angry section. It reflects my experience as a Java
+programmer with the Java community. These people have a great many shibbleths to
+argue. When you program Java there's a voice in the back of your head,
+anticipating the feedback about checked exceptions, Law of Demeter,
+encapsulation, black boxes, white boxes, etc.
 
-You are a bad programmer who doesn't know what he's doing because:
+As Node.js and CoffeeScript programmer, I find people unfailingly encouraging
+and cooperative, but I've still got a voice in my head, and here's how I deal
+with it.
 
-*You have global state* ~ Yes, because there is only one set of timezones and
+You, sir, are a bad programmer who doesn't know what he's doing, and I am a
+better programmer than you, because I am able to see that:
+
+**You have global state** ~ Yes, because there is only one set of timezones and
 locales. You have a different notion of `Eurupe/Berlin` or `cs_CZ`? You think
 your users are going to want tweek their very `zh_CN`? Fine, pass it in as
 parameter.
 
-*You use synchronous I/O* ~ In examples and IRL I'll use sync to slurp up JSON
+**You use synchronous I/O** ~ In examples and IRL I'll use sync to slurp up JSON
 zone files and parse them, because it's a one time hit and it keeps the API from
 getting callbacky, for this little one time hit. 
 
-*You didn't create an object hierarcy* ~ There are alternatives if you really
+**You didn't create an object hierarcy** ~ There are alternatives if you really
 want an extended `Date` object. This exists because I found that disquieting.
 
-*One function is wierd* ~ I don't want to pollute the namespace. Also, UNIX date
+**One function is wierd** ~ I don't want to pollute the namespace. Also, UNIX date
 is one function that does it all. This library aspires to be as cool as all that.
+
+If you want to take up one of these issues start from my response here. Please
+don't think that I'm defending my thesis. If you like the code, use it.
