@@ -16,6 +16,16 @@ the offset time, but as UTC, of course, used solely for the fields.
 This undoes the decision to not create a special type, but how are you supposed
 to use the severely limited Date type?
 
+Or maybe better still is to eliminate the date type and always treat dates as
+UTC dates, or milliseconds since the epoch, and then you only convert to
+presentation values, so you convert and parse.
+
+I seem to prefer string only. Confusing date API can come later. All those
+getters and setters are unpleasant. They defeat the idea that time should be UTC
+until the last possible moment. That timezone attached to the date is the wrong
+paradigm. Really, the application has a timezone, or user has a timezone, but
+not each individual date.
+
 ### Wed Apr 13 12:15:39 CDT 2011
 
 Dearest diary,
