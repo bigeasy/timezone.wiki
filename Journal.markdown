@@ -1,6 +1,15 @@
 My secret developers journal, where I scribble down all my deepest, darkest
 Timezone secrets.
 
+### Thu Jul 28 01:30:58 UTC 2011
+
+If day to day math lands on an hour missing due to summer time spring forward,
+the last day is travels as 24 hours in UTC, then converted. This gives the same
+output as Java's Calandar, where going forward will land an hour before, and
+going backward will land an hour afterward.
+
+It would be interesting to see how Java treats a landing on fall back.
+
 ### Mon Jul 25 08:26:15 UTC 2011
 
 Leap seconds:
