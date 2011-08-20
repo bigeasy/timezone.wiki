@@ -45,18 +45,20 @@ remainder kept in the field, the dividend put into the larger field.
 
 Hours are going to have to account for DST. Days don't.
 
-    [alan@celje:~$] TZ=America/Detroit date -d '2011/07/20 -'$((24 * 128))' hour'
-    Mon Mar 14 00:00:00 EDT 2011
-    [alan@celje:~$] TZ=America/Detroit date -d '2011/07/20 -'$((24 * 129))' hour'
-    Sat Mar 12 23:00:00 EST 2011
-    [alan@celje:~$] TZ=America/Detroit date -d '2011/07/20 -'$((24 * 130))' hour'
-    Fri Mar 11 23:00:00 EST 2011
-    [alan@celje:~$] TZ=America/Detroit date -d '2011/07/20 -130 day'
-    Sat Mar 12 00:00:00 EST 2011
-    [alan@celje:~$] TZ=America/Detroit date -d '2011/07/20 -131 day'
-    Fri Mar 11 00:00:00 EST 2011
-    [alan@celje:~$] TZ=America/Detroit date -d '2011/07/20 -120 day'
-    Tue Mar 22 00:00:00 EDT 2011
+```
+[alan@celje:~$] TZ=America/Detroit date -d '2011/07/20 -'$((24 * 128))' hour'
+Mon Mar 14 00:00:00 EDT 2011
+[alan@celje:~$] TZ=America/Detroit date -d '2011/07/20 -'$((24 * 129))' hour'
+Sat Mar 12 23:00:00 EST 2011
+[alan@celje:~$] TZ=America/Detroit date -d '2011/07/20 -'$((24 * 130))' hour'
+Fri Mar 11 23:00:00 EST 2011
+[alan@celje:~$] TZ=America/Detroit date -d '2011/07/20 -130 day'
+Sat Mar 12 00:00:00 EST 2011
+[alan@celje:~$] TZ=America/Detroit date -d '2011/07/20 -131 day'
+Fri Mar 11 00:00:00 EST 2011
+[alan@celje:~$] TZ=America/Detroit date -d '2011/07/20 -120 day'
+Tue Mar 22 00:00:00 EDT 2011
+```
 
 Note that, date does not seem to do math in the same zone when it uses now. My
 Linux machine uses UTC, and with now, day math will shift an hour from EDT to
@@ -79,14 +81,17 @@ reduced to "-24 days +7 hours -2986 minutes". This would be applied from
 milliseconds up to years. If you really want to do these in an order, then split
 them up, like
 
-    tz("1980/01/01", "-1 days", "+7 hours", "-3000 minutes", "-23 days",
-        "+14 minutes");
+```
+tz("1980/01/01", "-1 days", "+7 hours", "-3000 minutes", "-23 days", "+14 minutes");
+```
 
 Each offset will be applied in turn. I could probably concoct an example where
 we would cross a DST boundary, cross back, and then add days, oh, heck...
 
-    tz("2007/3/10", "America/Detroit", "-48 hours +30 days +48 hours")
-    tz("2007/3/10", "America/Detroit", "-48 hours", "+30 days", "+48 hours")
+```
+tz("2007/3/10", "America/Detroit", "-48 hours +30 days +48 hours")
+tz("2007/3/10", "America/Detroit", "-48 hours", "+30 days", "+48 hours")
+```
 
 Different outcomes. In the first, the hours cancel each other out. In the second
 we cross DST backwards, move foward 30 days, which will not account for DST,
