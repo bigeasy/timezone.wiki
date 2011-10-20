@@ -1,6 +1,19 @@
 My secret developers journal, where I scribble down all my deepest, darkest
 Timezone secrets.
 
+### Thu Oct 20 21:20:06 UTC 2011
+
+Most of the '%c' formats include the timezone, which can be figured from the
+timezone data, not the locale. GNU `date` has a default format, but it produces
+stranges things. The `de_DE` locale will make it add a period after the date,
+but the `%c` will not. I'm going to go with `%c`. I feel that emitting the
+timezone name is dubious, because it cannot easily be parsed in any case. I
+suppose people will be able to understand these three letter acronyms in the
+context of their application.
+
+Using '%c', but I like the look of the default C locale date formats for US
+English and German.
+
 ### Mon Sep  5 06:07:46 UTC 2011
 
 This StackOverflow question [How to represent date
