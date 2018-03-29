@@ -93,7 +93,7 @@ You, sir, are a bad programmer who doesn't know what he's doing, and I am a
 better programmer than you, because I am able to see that:
 
 **You have global state** ~ Yes, because there is only one set of timezones and
-locales. You have a different notion of `Eurupe/Berlin` or `cs_CZ`? You think
+locales. You have a different notion of `Europe/Berlin` or `cs_CZ`? You think
 your users are going to want tweek their very `zh_CN`? Fine, pass it in as
 parameter.
 
